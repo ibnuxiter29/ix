@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Red White</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#d60000;
+  --white:#ffffff;
+  --dark:#1a1a1a;
+  --gray:#f5f5f5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--white);
+  color:var(--dark);
+}
+
+/* BUTTON */
+.button{
+  display:inline-block;
+  padding:15px 25px;
+  margin:10px;
+  background:#D60000;
+  color:#ffffff;
+  text-decoration:none;
+  font-weight:normal;
+  font-size:13px;
+  border-radius:35px;
+}
+
+/* ===== NAVBAR ===== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  z-index:999;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:var(--red);
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger{
+  width:28px;
+  cursor:pointer;
+}
+
+.hamburger span{
+  display:block;
+  height:3px;
+  background:var(--red);
+  margin:6px 0;
+  transition:0.4s;
+}
+
+/* ===== MENU SLIDE ===== */
+.menu{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:280px;
+  height:100vh;
+  background:#101010;
+  padding:80px 30px;
+  transition:0.4s;
+  z-index:998;
+}
+
+.menu.active{
+  right:0;
+}
+
+.menu a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+  margin-bottom:25px;
+  transition:0.3s;
+}
+
+.menu a:hover{
+  color:var(--red);
+}
+
+/* ===== HERO ===== */
+section{
+  padding:110px 30px;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:48px;
+  color:var(--red);
+  margin-bottom:20px;
+}
+
+.hero p{
+  max-width:600px;
+  color:#555;
+  margin-bottom:30px;
+}
+
+.hero button{
+  padding:14px 38px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff1e1e,#b30000);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 35px rgba(214,0,0,0.4);
+}
+
+/* ===== TITLE ===== */
+.title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.title h2{
+  color:var(--red);
+  font-size:36px;
+}
+
+/* ===== FEATURES ===== */
+.gray{
+  background:var(--gray);
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.6s;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card h3{
+  color:var(--red);
+  margin-bottom:10px;
+}
+
+.card p{
+  color:#555;
+  font-size:14px;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+  text-align:center;
+}
+
+.contact button{
+  margin-top:25px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:var(--red);
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--red);
+  color:white;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .hero h1{
+    font-size:36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">IbnuXiter</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#feature" onclick="toggleMenu()">Feature</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://files.catbox.moe/1z9h2l.png" onclick="button">Price List</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div>
+    <h1>About Information IbnuXiter Community</h1>
+    <p>
+      Raptors adalah Cheat Free Fire yang dirancang untuk bermain curang dan memudahkan penggunanya saat bermain Game, dan NoMercy adalah aplikasi bug yang dirancang untuk mengirim virus WhatsApp kepada penjahat atau oknum yang tidak bertanggung jawab.
+    </p>
+    <button onclick="scrollToSection('feature')">Explore</button>
+    <a href="https://sfl.gl/OjFd63MM" class="button">Unduh Apk Free</a>
+  </div>
+</section>
+
+<!-- FEATURE -->
+<section id="feature" class="gray">
+  <div class="title">
+    <h2>Fitur Bug</h2>
+  </div>
+  <div class="features">
+    <div class="card">
+      <h3>WhatsApp Bug</h3>
+      <p>Main features for sending messages containing WhatsApp viruses.</p>
+    </div>
+    <div class="card">
+      <h3>Tools Ai</h3>
+      <p>QR Generator, DDOS Layer 4, Tiktok & Instagram Downloader, NIK Checker, Domain Osint, WiFi Killer, DLL.</p>
+    </div>
+    <div class="card">
+      <h3>Manage Sender</h3>
+      <p>Use each person's WhatsApp number to send.</p>
+    </div>
+    <section id="feature" class="gray">
+  <div class="title">
+    <h2>Fitur Cheat</h2>
+  </div>
+  <div class="features">
+    <div class="card">
+      <h3>Aim Controller</h3>
+      <p>To control aim and adjust fov sensitivity.</p>
+    </div>
+    <div class="card">
+      <h3>Visuals</h3>
+      <p>To find out the whereabouts of enemies who are hiding.</p>
+    </div>
+    <div class="card">
+      <h3>Settings</h3>
+      <p>To change the menu color at will and Teleport to look for enemies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="title">
+    <h2>About Us</h2>
+  </div>
+  <p style="max-width:700px;margin:auto;text-align:center;color:#555;">
+    Ikuti semua Media Sosial Ibnu Xiter agar tidak ketinggalan info dari kami
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="gray contact">
+  <div class="title">
+    <h2>Contact Us</h2>
+  </div>
+  <p>Hubungi kami untuk informasi lebih lanjut</p>
+  <a href="https://t.me/ibnuxiter29" class="button">Contact Now</a>
+  <p>Join channel Ibnu Xiter Community</p>
+  <a href="https://t.me/ibnuxt29" class="button">Channel Telegram</a>
+  <a href="https://whatsapp.com/channel/0029VbAV7JiJ93wSEs4qVH2e" class="button">Channel WhatsApp</a>
+</section>
+
+<footer>
+  © 2025 • IbnuXiter Community
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const cards = document.querySelectorAll(".card");
+
+function toggleMenu(){
+  menu.classList.toggle("active");
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+window.addEventListener("scroll",()=>{
+  cards.forEach(card=>{
+    const pos = card.getBoundingClientRect().top;
+    if(pos < window.innerHeight - 100){
+      card.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
